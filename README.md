@@ -6,18 +6,40 @@ Shared provider mirror, stream, and agent-path helpers for Pi extension packages
 
 This package extracts duplicated helper code from `pi-credential-vault` and `pi-multicodex` into a single shared dependency. It provides generic provider and agent utilities — not vault-specific or multicodex-specific policy.
 
+Current consumers:
+
+- `@victor-software-house/pi-credential-vault`
+- `@victor-software-house/pi-multicodex`
+
+Current next steps:
+
+1. publish this package to npm
+2. switch consuming repos from `link:` to npm dependency
+3. adopt pnpm workspace and Turborepo once the published package is the common dependency boundary
+
 ## Install
 
-```bash
-pi install npm:@victor-software-house/pi-provider-utils
-```
+This package is a shared library, not a standalone Pi extension. Do not install it with `pi install`.
 
-Or add as a dependency in a Pi extension package:
+Consume it from another package instead:
 
 ```json
 {
   "peerDependencies": {
     "@victor-software-house/pi-provider-utils": "*"
+  },
+  "devDependencies": {
+    "@victor-software-house/pi-provider-utils": "*"
+  }
+}
+```
+
+For local multi-repo development before publication, use a `link:` dev dependency:
+
+```json
+{
+  "devDependencies": {
+    "@victor-software-house/pi-provider-utils": "link:../pi-provider-utils"
   }
 }
 ```
@@ -123,4 +145,11 @@ These belong in the owning extension packages (`pi-credential-vault`, `pi-multic
 pnpm install
 pnpm typecheck
 pnpm test
+npm pack --dry-run
 ```
+
+Validation status at extraction time:
+
+- 52 tests covering all three entrypoints
+- `pnpm typecheck` passes
+- `npm pack --dry-run` includes only the library contract and tests
