@@ -1,0 +1,48 @@
+{
+	"name": "@victor-software-house/pi-provider-utils",
+	"version": "0.0.0",
+	"description": "Shared provider mirror, stream, and agent-path helpers for Pi extension packages",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@10.32.1",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"pi-coding-agent",
+		"provider",
+		"stream",
+		"utilities"
+	],
+	"exports": {
+		"./providers": "./src/providers.ts",
+		"./streams": "./src/streams.ts",
+		"./agent-paths": "./src/agent-paths.ts"
+	},
+	"scripts": {
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"check": "pnpm typecheck && pnpm test"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/victor-software-house/pi-provider-utils.git"
+	},
+	"homepage": "https://github.com/victor-software-house/pi-provider-utils#readme",
+	"bugs": {
+		"url": "https://github.com/victor-software-house/pi-provider-utils/issues"
+	},
+	"author": "Victor",
+	"files": [
+		"src/",
+		"README.md",
+		"LICENSE"
+	],
+	"peerDependencies": {
+		"@mariozechner/pi-ai": "*",
+		"@mariozechner/pi-coding-agent": "*"
+	},
+	"devDependencies": {
+		"typescript": "^5.9.3",
+		"vitest": "^4.1.0"
+	}
+}
