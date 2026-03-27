@@ -6,9 +6,9 @@
  * This module provides a single copy of that logic.
  */
 import {
+	getApiProvider,
 	getModels,
 	getProviders,
-	getApiProvider,
 	type KnownProvider,
 } from "@mariozechner/pi-ai";
 
@@ -52,7 +52,9 @@ export interface MirroredProvider {
  *
  * Returns undefined if the provider has no registered models.
  */
-export function mirrorProvider(providerId: KnownProvider): MirroredProvider | undefined {
+export function mirrorProvider(
+	providerId: KnownProvider,
+): MirroredProvider | undefined {
 	const models = getModels(providerId);
 	if (models.length === 0) {
 		return undefined;

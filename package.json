@@ -1,5 +1,5 @@
 {
-	"name": "@victor-software-house/pi-provider-utils",
+	"name": "pi-provider-utils",
 	"version": "0.0.0",
 	"description": "Shared provider mirror, stream, and agent-path helpers for Pi extension packages",
 	"license": "MIT",
@@ -19,9 +19,11 @@
 		"./agent-paths": "./src/agent-paths.ts"
 	},
 	"scripts": {
+		"lint": "biome check .",
 		"test": "vitest run",
-		"typecheck": "tsc --noEmit",
-		"check": "pnpm typecheck && pnpm test"
+		"tsgo": "tsgo -p tsconfig.json",
+		"check": "pnpm lint && pnpm tsgo && pnpm test",
+		"release:dry": "pnpm exec semantic-release --dry-run"
 	},
 	"repository": {
 		"type": "git",
@@ -42,7 +44,22 @@
 		"@mariozechner/pi-coding-agent": "*"
 	},
 	"devDependencies": {
-		"typescript": "^5.9.3",
+		"@biomejs/biome": "^2.4.7",
+		"@commitlint/cli": "^20.4.4",
+		"@commitlint/config-conventional": "^20.4.4",
+		"@mariozechner/pi-ai": "^0.63.1",
+		"@mariozechner/pi-coding-agent": "^0.63.1",
+		"@semantic-release/changelog": "^6.0.3",
+		"@semantic-release/commit-analyzer": "^13.0.1",
+		"@semantic-release/git": "^10.0.1",
+		"@semantic-release/github": "^12.0.6",
+		"@semantic-release/npm": "^13.1.5",
+		"@semantic-release/release-notes-generator": "^14.1.0",
+		"@typescript/native-preview": "7.0.0-dev.20260314.1",
+		"semantic-release": "^25.0.3",
 		"vitest": "^4.1.0"
+	},
+	"engines": {
+		"node": "24.14.0"
 	}
 }

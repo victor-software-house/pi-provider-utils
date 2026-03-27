@@ -5,8 +5,8 @@
  * the agent directory. This module provides a single, permission-aware
  * set of helpers so path construction and file I/O are not duplicated.
  */
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { getAgentDir } from "@mariozechner/pi-coding-agent";
 

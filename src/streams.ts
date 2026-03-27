@@ -11,8 +11,8 @@ import {
 	type AssistantMessage,
 	type AssistantMessageEvent,
 	type AssistantMessageEventStream,
-	type Model,
 	createAssistantMessageEventStream,
+	type Model,
 } from "@mariozechner/pi-ai";
 
 // ---------------------------------------------------------------------------

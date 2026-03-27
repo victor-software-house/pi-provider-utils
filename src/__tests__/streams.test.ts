@@ -1,7 +1,7 @@
 /**
  * Tests for stream and error primitives.
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock pi-ai before importing the module under test
 vi.mock("@mariozechner/pi-ai", () => {
@@ -58,18 +58,18 @@ vi.mock("@mariozechner/pi-ai", () => {
 	return { createAssistantMessageEventStream };
 });
 
-import {
-	normalizeUnknownError,
-	createErrorAssistantMessage,
-	pushErrorEvent,
-	createImmediateErrorStream,
-	pipeAssistantStream,
-	rewriteProviderOnEvent,
-	createLinkedAbortController,
-	createTimeoutController,
-} from "../streams.js";
 import type { Api, AssistantMessageEvent, Model } from "@mariozechner/pi-ai";
 import { createAssistantMessageEventStream } from "@mariozechner/pi-ai";
+import {
+	createErrorAssistantMessage,
+	createImmediateErrorStream,
+	createLinkedAbortController,
+	createTimeoutController,
+	normalizeUnknownError,
+	pipeAssistantStream,
+	pushErrorEvent,
+	rewriteProviderOnEvent,
+} from "../streams.js";
 
 function createMockModel(): Model<Api> {
 	return {
@@ -190,8 +190,15 @@ describe("pipeAssistantStream", () => {
 		const source = createAssistantMessageEventStream();
 		const target = createAssistantMessageEventStream();
 
-		source.push({ type: "text_delta", contentIndex: 0, delta: "hello" } as unknown as AssistantMessageEvent);
-		source.push({ type: "done", reason: "stop" } as unknown as AssistantMessageEvent);
+		source.push({
+			type: "text_delta",
+			contentIndex: 0,
+			delta: "hello",
+		} as unknown as AssistantMessageEvent);
+		source.push({
+			type: "done",
+			reason: "stop",
+		} as unknown as AssistantMessageEvent);
 
 		await pipeAssistantStream(source, target);
 
@@ -213,9 +220,9 @@ describe("rewriteProviderOnEvent", () => {
 
 		const rewritten = rewriteProviderOnEvent(event, "public-provider");
 
-		expect((rewritten as { partial: { provider: string } }).partial.provider).toBe(
-			"public-provider",
-		);
+		expect(
+			(rewritten as { partial: { provider: string } }).partial.provider,
+		).toBe("public-provider");
 	});
 
 	it("rewrites provider on done events", () => {
@@ -246,7 +253,10 @@ describe("rewriteProviderOnEvent", () => {
 	});
 
 	it("returns unmodified events that have no recognized shape", () => {
-		const event = { type: "other", data: 42 } as unknown as AssistantMessageEvent;
+		const event = {
+			type: "other",
+			data: 42,
+		} as unknown as AssistantMessageEvent;
 
 		const rewritten = rewriteProviderOnEvent(event, "public-provider");
 

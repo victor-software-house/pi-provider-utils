@@ -1,7 +1,7 @@
 /**
  * Tests for provider mirror metadata and model-registry helpers.
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock pi-ai before importing the module under test
 vi.mock("@mariozechner/pi-ai", () => ({
@@ -10,14 +10,16 @@ vi.mock("@mariozechner/pi-ai", () => ({
 	getApiProvider: vi.fn(),
 }));
 
-import { getModels, getProviders, getApiProvider } from "@mariozechner/pi-ai";
-import { mirrorProvider, listProviderIdsWithModels } from "../providers.js";
+import { getApiProvider, getModels, getProviders } from "@mariozechner/pi-ai";
 import type { MirroredProvider } from "../providers.js";
+import { listProviderIdsWithModels, mirrorProvider } from "../providers.js";
 
 // Cast to vi.Mock for mock API access without strict generics
 const mockGetModels = getModels as unknown as ReturnType<typeof vi.fn>;
 const mockGetProviders = getProviders as unknown as ReturnType<typeof vi.fn>;
-const mockGetApiProvider = getApiProvider as unknown as ReturnType<typeof vi.fn>;
+const mockGetApiProvider = getApiProvider as unknown as ReturnType<
+	typeof vi.fn
+>;
 
 function createMockModel(overrides: Record<string, unknown> = {}) {
 	return {
@@ -71,7 +73,11 @@ describe("mirrorProvider", () => {
 	it("mirrors a provider with multiple models", () => {
 		const models = [
 			createMockModel({ id: "gpt-4o", name: "GPT-4o" }),
-			createMockModel({ id: "gpt-4o-mini", name: "GPT-4o Mini", maxTokens: 8_192 }),
+			createMockModel({
+				id: "gpt-4o-mini",
+				name: "GPT-4o Mini",
+				maxTokens: 8_192,
+			}),
 		];
 		mockGetModels.mockReturnValue(models);
 		mockGetApiProvider.mockReturnValue({
@@ -136,7 +142,12 @@ describe("mirrorProvider", () => {
 		const mirror = result as MirroredProvider;
 		const mirrored = mirror.models[0];
 		expect(mirrored).toBeDefined();
-		expect(mirrored?.cost).toEqual({ input: 10, output: 30, cacheRead: 5, cacheWrite: 10 });
+		expect(mirrored?.cost).toEqual({
+			input: 10,
+			output: 30,
+			cacheRead: 5,
+			cacheWrite: 10,
+		});
 		expect(mirrored?.contextWindow).toBe(200_000);
 		expect(mirrored?.maxTokens).toBe(32_768);
 		expect(mirrored?.reasoning).toBe(true);

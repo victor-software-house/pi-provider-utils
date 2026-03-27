@@ -1,11 +1,12 @@
 /**
  * Tests for agent-path helpers and JSON file I/O.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+
 import * as fs from "node:fs";
 import * as fsp from "node:fs/promises";
-import * as path from "node:path";
 import * as os from "node:os";
+import * as path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Mock pi-coding-agent before importing the module under test
 vi.mock("@mariozechner/pi-coding-agent", () => ({
@@ -13,13 +14,13 @@ vi.mock("@mariozechner/pi-coding-agent", () => ({
 }));
 
 import {
+	ensureParentDir,
+	getAgentAuthPath,
 	getAgentPath,
 	getAgentSettingsPath,
-	getAgentAuthPath,
-	ensureParentDir,
 	readJsonObjectFile,
-	writeJsonObjectFile,
 	readJsonObjectFileAsync,
+	writeJsonObjectFile,
 	writeJsonObjectFileAsync,
 } from "../agent-paths.js";
 
@@ -46,12 +47,16 @@ describe("getAgentPath", () => {
 
 	it("joins segments onto the agent directory", () => {
 		const result = getAgentPath("settings.json");
-		expect(result).toBe(path.join(os.homedir(), ".pi", "agent", "settings.json"));
+		expect(result).toBe(
+			path.join(os.homedir(), ".pi", "agent", "settings.json"),
+		);
 	});
 
 	it("joins multiple segments", () => {
 		const result = getAgentPath("data", "vault.age.json");
-		expect(result).toBe(path.join(os.homedir(), ".pi", "agent", "data", "vault.age.json"));
+		expect(result).toBe(
+			path.join(os.homedir(), ".pi", "agent", "data", "vault.age.json"),
+		);
 	});
 });
 
@@ -170,7 +175,10 @@ describe("writeJsonObjectFile", () => {
 		writeJsonObjectFile(filePath, { created: true });
 
 		expect(fs.existsSync(filePath)).toBe(true);
-		const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Record<string, unknown>;
+		const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Record<
+			string,
+			unknown
+		>;
 		expect(parsed).toEqual({ created: true });
 	});
 
@@ -180,7 +188,10 @@ describe("writeJsonObjectFile", () => {
 
 		writeJsonObjectFile(filePath, { new: true });
 
-		const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Record<string, unknown>;
+		const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Record<
+			string,
+			unknown
+		>;
 		expect(parsed).toEqual({ new: true });
 	});
 });
@@ -191,7 +202,9 @@ describe("writeJsonObjectFile", () => {
 
 describe("readJsonObjectFileAsync", () => {
 	it("returns empty object for nonexistent file", async () => {
-		const result = await readJsonObjectFileAsync(path.join(tmpDir, "missing.json"));
+		const result = await readJsonObjectFileAsync(
+			path.join(tmpDir, "missing.json"),
+		);
 		expect(result).toEqual({});
 	});
 
@@ -233,7 +246,10 @@ describe("writeJsonObjectFileAsync", () => {
 
 		await writeJsonObjectFileAsync(filePath, { deep: true });
 
-		const exists = await fsp.stat(filePath).then(() => true).catch(() => false);
+		const exists = await fsp
+			.stat(filePath)
+			.then(() => true)
+			.catch(() => false);
 		expect(exists).toBe(true);
 	});
 });
